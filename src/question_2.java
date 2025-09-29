@@ -1,11 +1,10 @@
-// Interface
 interface ICricket {
     String getBatsman();
     String getStadium();
     int getRunsScored();
 }
 
-// Abstract class
+// abstract class
 abstract class Cricket implements ICricket {
     protected String batsman;
     protected String stadium;
@@ -24,7 +23,7 @@ abstract class Cricket implements ICricket {
     public abstract void printReport();
 }
 
-// Subclass
+// subclass
 class CricketRunsScored extends Cricket {
     public CricketRunsScored(String batsman, String stadium, int runsScored) {
         super(batsman, stadium, runsScored);
@@ -40,24 +39,6 @@ class CricketRunsScored extends Cricket {
     }
 }
 
-// Application class
-import java.util.Scanner;
 
-public class RunApplication {
-    public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
 
-        System.out.print("Enter the cricketer name: ");
-        String batsman = sc.nextLine();
-
-        System.out.print("Enter the stadium: ");
-        String stadium = sc.nextLine();
-
-        System.out.print("Enter the total runs scored by " + batsman + " at " + stadium + ": ");
-        int runs = sc.nextInt();
-
-        CricketRunsScored report = new CricketRunsScored(batsman, stadium, runs);
-        report.printReport();
-    }
-}
 
